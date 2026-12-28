@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RVXCat</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header class="heading">
+        <div class="brand-mark" aria-hidden="true">R</div>
+        <div>
+          <h1>RVXCat</h1>
+          <p>Roblox enhancements</p>
+        </div>
+      </header>
+
+      <section class="setting" aria-labelledby="motion-label">
+        <div class="setting-copy">
+          <h2 id="motion-label">Reduce motion</h2>
+          <p>Reduce animations and transitions on Roblox.</p>
+        </div>
+        <label class="switch">
+          <input id="reduce-motion" type="checkbox" aria-label="Reduce motion" disabled>
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <nav aria-label="Quick links">
+        <h2 class="section-title">Quick links</h2>
+        <a href="https://www.roblox.com/my/avatar" target="_blank" rel="noopener">Avatar</a>
+        <a href="https://www.roblox.com/catalog" target="_blank" rel="noopener">Catalog</a>
+        <a href="https://www.roblox.com/discover" target="_blank" rel="noopener">Discover</a>
+      </nav>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
