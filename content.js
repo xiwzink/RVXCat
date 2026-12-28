@@ -2,15 +2,13 @@ const applyMotionPreference = (reduceMotion) => {
   document.documentElement.toggleAttribute("data-rvxcat-reduce-motion", reduceMotion);
 };
 
-chrome.storage.sync.get({ reduceMotion: false }, (settings) => {
-  if (chrome.runtime.lastError) {
-    console.error("RVXCat could not load the motion preference.");
-    return;
-  }
+rvxcatStorage.get({ reduceMotion: false }).then((settings) => {
   applyMotionPreference(settings.reduceMotion);
+}).catch((error) => {
+  console.error("RVXCat could not load the motion preference.", error);
 });
 
-chrome.storage.onChanged.addListener((changes, areaName) => {
+rvxcatStorage.onChanged.addListener((changes, areaName) => {
   if (areaName === "sync" && changes.reduceMotion) {
     applyMotionPreference(changes.reduceMotion.newValue);
   }

@@ -5,6 +5,15 @@
   "description": "Small visual improvements and quick links for Roblox.",
   "permissions": ["storage"],
   "host_permissions": ["https://www.roblox.com/*"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "rvxcat@xiwzink",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
   "action": {
     "default_title": "RVXCat",
     "default_popup": "popup.html"
@@ -12,7 +21,7 @@
   "content_scripts": [
     {
       "matches": ["https://www.roblox.com/*"],
-      "js": ["content.js"],
+      "js": ["extension-api.js", "content.js"],
       "css": ["content.css"],
       "run_at": "document_start"
     }
